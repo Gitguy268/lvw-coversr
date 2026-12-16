@@ -1,0 +1,16 @@
+.venv/
+.cache/
+__pycache__/
+raw/
+runs/
+logs/
+weights/
+release/
+artifacts/
+results/*/per_image*
+bench/node_modules/
+# pictures stay local; manifests are committed
+data/**/*.png
+data/**/*.jpg
+._*
+.DS_Store

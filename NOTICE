@@ -1,0 +1,49 @@
+LvW-CoverSR
+Copyright 2026 Lucas Van De Weerd
+
+The code is under the MIT License (see LICENSE), except as listed below.
+
+Real-ESRGAN (https://github.com/xinntao/Real-ESRGAN), BSD 3-Clause License
+  arch.py is SRVGGNetCompact from Real-ESRGAN. The model starts from the first 12 convolutions of the
+  realesr-general-x4v3 weights, so the released weights are distributed under BSD-3-Clause:
+
+  BSD 3-Clause License
+
+  Copyright (c) 2021, Xintao Wang
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without modification, are permitted provided
+  that the following conditions are met:
+
+  1. Redistributions of source code must retain the above copyright notice, this list of conditions and
+     the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
+     the following disclaimer in the documentation and/or other materials provided with the distribution.
+  3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or
+     promote products derived from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+  PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+  ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+  TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+
+  degrade.py reimplements the idea of Real-ESRGAN's two-stage degradation in OpenCV; no code was copied.
+
+Used in training and evaluation, not shipped
+  - VGG16 ImageNet weights from torchvision (BSD-3-Clause code) for the perceptual loss.
+  - LPIPS, Zhang et al. 2018 (https://github.com/richzhang/PerceptualSimilarity, BSD-2-Clause) for scoring.
+  - Tesseract OCR 5 (Apache-2.0) for the text score.
+  - onnxruntime and onnxruntime-web (MIT), Playwright (Apache-2.0) for export and the speed test.
+
+Training and evaluation data
+  No pictures are in this repository or in the model. fetch_sources.py downloads them from Openverse
+  (https://openverse.org). Only CC0 and CC BY works were used; each eval and dev picture's creator, licence
+  and source page are in data/eval_cc/manifest.jsonl and data/dev_cc/manifest.jsonl, and the training
+  pictures' in data/train_cc/manifest.jsonl.
+  Synthetic covers come from synth.py (MIT). They are rendered with the fonts installed on macOS; no font
+  files are distributed. Words come from /usr/share/dict/words (Webster's Second International, public
+  domain).
