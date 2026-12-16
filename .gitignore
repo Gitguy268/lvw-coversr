@@ -14,3 +14,4 @@ data/**/*.png
 data/**/*.jpg
 ._*
 .DS_Store
+data/*.npy

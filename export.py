@@ -43,7 +43,8 @@ def main(ckpt):
     # fp16 weights and maths, float32 input and output so callers pass plain Float32Arrays
     onnx.save(convert_float_to_float16(onnx.load(fp32), keep_io_types=True), OUT / f"{NAME}-fp16.onnx")
     quantize_static(str(fp32), str(OUT / f"{NAME}-int8.onnx"), DevCovers(), quant_format=QuantFormat.QDQ,
-                    activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True)
+                    activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True,
+                    op_types_to_quantize=["Conv"])  # quantising the PReLU, upsample and residual add broke it (13 dB)
     x = read(pngs("data/dev_cc/lr")[-1]).transpose(2, 0, 1)[None]
     with torch.no_grad():
         ref = m(torch.from_numpy(x)).clamp(0, 1).numpy()

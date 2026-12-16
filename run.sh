@@ -17,6 +17,7 @@ setup)
   ;;
 data)
   python fetch_sources.py meta
+  python fetch_sources.py meta large
   python fetch_sources.py images
   python build_dataset.py flatness
   python build_dataset.py build
@@ -24,6 +25,7 @@ data)
   [ -f data/eval_text/boxes.json ] || { python synth.py eval 100 data/eval_text && mkdir -p data/eval_text/hr && mv data/eval_text/synth_*.png data/eval_text/hr/; }
   for s in eval_cc dev_cc eval_text; do [ -d data/$s/lr ] || python evaluate.py prep data/$s; done
   [ -f data/eval_text/readable.json ] || python evaluate.py readable data/eval_text
+  [ -f data/patches_hr.npy ] || python train.py --make-patches
   dot_clean -m data raw || true
   ;;
 eval-base)

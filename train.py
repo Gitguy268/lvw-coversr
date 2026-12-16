@@ -29,36 +29,62 @@ def student_from_base(num_conv=12):
     return m
 
 
+def _crops(job):
+    """Random 192 px crops of one picture; synthetic covers are centred on a text line 60% of the time."""
+    path, boxes, n, seed = job
+    rng = np.random.default_rng(seed)
+    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if img is None or min(img.shape[:2]) < HR:
+        return []
+    out = []
+    for _ in range(n):
+        im = img
+        if boxes is None and rng.random() < 0.3:  # zoom out a little: more layout per patch, like a whole small cover
+            f = rng.uniform(0.5, 1)
+            if min(img.shape[:2]) * f >= HR:
+                im = cv2.resize(img, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+        h, w = im.shape[:2]
+        f = 1.0 if boxes is None else im.shape[1] / 1024  # boxes are in 1024 px synth coordinates
+        if boxes and rng.random() < 0.6:  # type is what breaks first
+            x0, y0, x1, y1, _ = boxes[rng.integers(len(boxes))]
+            cx, cy = rng.integers(int(x0 * f), max(int(x0 * f) + 1, int(x1 * f))), int((y0 + y1) / 2 * f)
+            x, y = int(np.clip(cx - HR // 2, 0, w - HR)), int(np.clip(cy - HR // 2, 0, h - HR))
+        else:
+            x, y = rng.integers(0, w - HR + 1), rng.integers(0, h - HR + 1)
+        out.append(im[y:y + HR, x:x + HR, ::-1])  # RGB
+    return out
+
+
+def make_patches(cc_dir, synth_dir, out, per_cc=8, per_synth=6):
+    """Cut every training crop once into a uint8 memmap: decoding a whole PNG per sample starved the GPU."""
+    from multiprocessing import Pool
+    png = lambda d: sorted(p for p in Path(d).glob("*.png") if not p.name.startswith("._"))
+    boxes = json.loads((Path(synth_dir) / "boxes.json").read_text())
+    jobs = [(p, None, per_cc, i) for i, p in enumerate(png(cc_dir))]
+    jobs += [(p, boxes.get(p.name, []), per_synth, 10**6 + i) for i, p in enumerate(png(synth_dir))]
+    arr = np.lib.format.open_memmap(out, mode="w+", dtype=np.uint8, shape=(sum(j[2] for j in jobs), HR, HR, 3))
+    k = 0
+    with Pool(8) as pool:  # written as they come, so the crops never all sit in memory
+        for (_, _, n, _), cs in zip(jobs, pool.imap(_crops, jobs, chunksize=8)):
+            for c in cs or [arr[k - 1]] * n:  # an unreadable picture repeats the crop before it
+                arr[k] = c
+                k += 1
+    arr.flush()
+    print(k, "crops ->", out)
+
+
 class Patches(Dataset):
-    def __init__(self, cc_dir, synth_dir, synth_share=0.4, length=10**7):
-        self.cc = sorted(p for p in Path(cc_dir).glob("*.png") if not p.name.startswith("._"))
-        self.synth = sorted(p for p in Path(synth_dir).glob("*.png") if not p.name.startswith("._"))
-        self.boxes = json.loads((Path(synth_dir) / "boxes.json").read_text())
-        self.share, self.length = synth_share, length
+    def __init__(self, path, length=10**7):
+        self.path, self.length, self.arr = path, length, None
 
     def __len__(self):
         return self.length
 
     def __getitem__(self, i):
+        if self.arr is None:  # open per worker
+            self.arr = np.load(self.path, mmap_mode="r")
         rng = np.random.default_rng((i * 7919 + int(time.time() * 1e6)) % 2**32)
-        synth = rng.random() < self.share
-        p = self.synth[rng.integers(len(self.synth))] if synth else self.cc[rng.integers(len(self.cc))]
-        img = cv2.imread(str(p), cv2.IMREAD_COLOR)
-        if img is None or min(img.shape[:2]) < HR:
-            return self[i + 1]
-        if not synth and rng.random() < 0.3:  # zoom out a little: more layout per patch, like a whole small cover
-            f = rng.uniform(0.5, 1)
-            if min(img.shape[:2]) * f >= HR:
-                img = cv2.resize(img, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
-        h, w = img.shape[:2]
-        bs = self.boxes.get(p.name) if synth else None
-        if bs and rng.random() < 0.6:  # centre on a text line half the time: type is what breaks first
-            x0, y0, x1, y1, _ = bs[rng.integers(len(bs))]
-            cx, cy = rng.integers(x0, max(x0 + 1, x1)), (y0 + y1) // 2
-            x, y = int(np.clip(cx - HR // 2, 0, w - HR)), int(np.clip(cy - HR // 2, 0, h - HR))
-        else:
-            x, y = rng.integers(0, w - HR + 1), rng.integers(0, h - HR + 1)
-        hr = img[y:y + HR, x:x + HR, ::-1].astype(np.float32) / 255  # RGB
+        hr = self.arr[rng.integers(len(self.arr))].astype(np.float32) / 255
         if rng.random() < 0.5:
             hr = hr[:, ::-1]
         hr = np.ascontiguousarray(hr)
@@ -73,10 +99,12 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--percep", type=float, default=1.0)
     ap.add_argument("--convs", type=int, default=12)
-    ap.add_argument("--cc", default="data/train_cc")
-    ap.add_argument("--synth", default="data/synth_train")
+    ap.add_argument("--patches", default="data/patches_hr.npy")
+    ap.add_argument("--make-patches", action="store_true", help="cut data/train_cc + data/synth_train into --patches")
     ap.add_argument("--out", default="runs/v1")
     a = ap.parse_args()
+    if a.make_patches:
+        return make_patches("data/train_cc", "data/synth_train", a.patches)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "args.json").write_text(json.dumps(vars(a)))
@@ -96,7 +124,7 @@ def main():
     ema.load_state_dict(model.state_dict())
     opt = torch.optim.Adam(model.parameters(), lr=a.lr, betas=(0.9, 0.99))
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.steps, pct_start=0.02, anneal_strategy="cos")
-    dl = DataLoader(Patches(a.cc, a.synth), batch_size=a.batch, num_workers=8, persistent_workers=True, prefetch_factor=4)
+    dl = DataLoader(Patches(a.patches), batch_size=a.batch, num_workers=8, persistent_workers=True, prefetch_factor=4)
     t0, log = time.time(), open(out / "train.log", "a")
     for step, (lr, hr) in enumerate(dl, 1):
         lr, hr = lr.to(dev), hr.to(dev)
