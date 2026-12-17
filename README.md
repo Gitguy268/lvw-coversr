@@ -113,7 +113,8 @@ No pictures are in this repository or in the model files. The manifests list eve
 | `scripts/check_release.py` on the files downloaded from Hugging Face | passes |
 | Chromium 160 WebGPU, 300 → 1200 px, three runs | fp16 83.0, 83.2, 83.3 ms; first call 114 to 120 ms |
 | Contact sheet of 20 comparisons (input, bicubic, base, this model, original) | looked at; kept locally because it shows CC BY pictures |
-| vinyl-shelf and YE LAYERS with this model in Chromium | see their pull requests |
+| [vinyl-shelf #24](https://github.com/Gitguy268/vinyl-shelf/pull/24), Chromium WebGPU, model from Hugging Face | 200 px cover to 800 px; first call 2.0 to 4.3 s with downloads, then 39 to 50 ms |
+| [YE LAYERS #7](https://github.com/Gitguy268/ye-layers/pull/7), Chromium WebGPU, synthetic cover | 300 to 1200 px, then COLOR in 0.7 to 0.9 s, DEPTH 2.3 to 3.2 s, AI LAYERS 5.2 s |
 
 ## Not tested
 

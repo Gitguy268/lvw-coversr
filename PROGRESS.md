@@ -70,3 +70,10 @@ Gate for the student: eval_cc LPIPS ≤ 0.238 (base + 0.01) and ≤ 0.416 (bicub
 
 Gate: LPIPS vs bicubic pass; LPIPS vs base + 0.01 (0.238) FAIL by 0.011; CER pass (PyTorch and fp16); speed pass.
 Export parity on a dev cover: fp32 120 dB, fp16 82 dB, int8 40 dB. Contact sheet: artifacts/contact-sheet.jpg (local only, CC BY pictures).
+- Published 2026-12-17 10:40: HF Lucasgitguy-co/LvW-CoverSR (public, BSD-3 weights, revision e10a560, FAILED stated on the card),
+  GitHub Gitguy268/lvw-coversr (public, MIT code, CI green; check_release on the HF download passes).
+- vinyl-shelf PR #24 (branch cover-upscale): "Sharpen small covers" setting, off by default (the README promises no requests),
+  model pinned to e10a560. Chromium: 200 → 800 px, first call 2.0 to 4.3 s with downloads, then 39 to 50 ms; off and no-WebGPU
+  make 0 requests. CI quality/e2e fail on the 4 tags.ts tsc errors that are on main too.
+- ye-layers PR #7 (branch upscale): UPSCALE toggle, model bundled. COLOR 0.7 to 0.9 s, DEPTH 2.3 to 3.2 s, AI LAYERS 5.2 s.
+- Players: no PRs needed; they get the shelf's stored thumbnail, which is the upscaled one when the setting is on.
