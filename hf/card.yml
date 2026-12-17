@@ -1,0 +1,13 @@
+---
+license: bsd-3-clause
+library_name: onnx
+pipeline_tag: image-to-image
+tags:
+- super-resolution
+- real-esrgan
+- srvggnet
+- onnx
+- webgpu
+- album-covers
+- graphic-design
+---

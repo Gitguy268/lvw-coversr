@@ -99,6 +99,10 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--percep", type=float, default=1.0)
     ap.add_argument("--convs", type=int, default=12)
+    ap.add_argument("--l1", type=float, default=1.0, help="weight of L1 to the HR target")
+    ap.add_argument("--distill", type=float, default=0.0, help="weight of L1 to realesr-general-x4v3's output")
+    ap.add_argument("--stop", type=int, help="stop early at this step (the schedule still spans --steps)")
+    ap.add_argument("--init", help="start from this checkpoint instead of the truncated base")
     ap.add_argument("--patches", default="data/patches_hr.npy")
     ap.add_argument("--make-patches", action="store_true", help="cut data/train_cc + data/synth_train into --patches")
     ap.add_argument("--out", default="runs/v1")
@@ -120,6 +124,9 @@ def main():
         with torch.autocast("mps", dtype=torch.float16):
             return F.l1_loss(vgg((a - mean) / std), vgg((b - mean) / std)).float()
     model = student_from_base(a.convs).to(dev).train()
+    if a.init:
+        model.load_state_dict(torch.load(a.init)["model"])
+    teacher = load_base().to(dev).eval() if a.distill else None
     ema = student_from_base(a.convs).to(dev).eval()
     ema.load_state_dict(model.state_dict())
     opt = torch.optim.Adam(model.parameters(), lr=a.lr, betas=(0.9, 0.99))
@@ -131,7 +138,12 @@ def main():
         y = model(lr)
         l1 = F.l1_loss(y, hr)
         lp = percep(y, hr)
-        loss = l1 + a.percep * lp
+        loss = a.l1 * l1 + a.percep * lp
+        if teacher is not None:
+            with torch.no_grad():
+                t = teacher(lr)
+            ld = F.l1_loss(y, t)
+            loss = loss + a.distill * ld
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -140,13 +152,13 @@ def main():
             for pe, pm in zip(ema.parameters(), model.parameters()):
                 pe.lerp_(pm, 1 - 0.999)
         if step % 200 == 0:
-            msg = f"step {step} l1 {l1.item():.4f} vgg {lp.item():.4f} lr {sched.get_last_lr()[0]:.2e} {time.time() - t0:.0f}s"
+            msg = f"step {step} l1 {l1.item():.4f} vgg {lp.item():.4f} {f"teach {ld.item():.4f} " if teacher is not None else ""}lr {sched.get_last_lr()[0]:.2e} {time.time() - t0:.0f}s"
             print(msg, flush=True)
             log.write(msg + "\n")
             log.flush()
-        if step % 5000 == 0 or step == a.steps:
+        if step % 5000 == 0 or step in (a.steps, a.stop):
             torch.save({"shape": (64, a.convs), "model": {k: v.cpu() for k, v in ema.state_dict().items()}}, out / f"ema_{step}.pt")
-        if step == a.steps:
+        if step in (a.steps, a.stop):
             break
 
 

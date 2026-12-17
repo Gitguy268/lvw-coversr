@@ -1,0 +1,1243 @@
+{
+ "model": "release/lvw-coversr-x4-int8.onnx",
+ "set": "eval_text",
+ "n": 100,
+ "lpips": 0.2450528696551919,
+ "cer": 0.0684123421911399,
+ "boxes": 186,
+ "exact": 0.8118279569892473,
+ "ocr": [
+  {
+   "file": "synth_00000.png",
+   "text": "SINGSPIEL CENTAUREA SPONSPECK",
+   "read": "SINGSPIEL CENTAUREA SPONSPECK"
+  },
+  {
+   "file": "synth_00000.png",
+   "text": "subshrub unbokel",
+   "read": "subshrub unbokel:"
+  },
+  {
+   "file": "synth_00000.png",
+   "text": "LOBATE ACRIDIC BELL",
+   "read": "LOBATE ACRIDIC BELL"
+  },
+  {
+   "file": "synth_00001.png",
+   "text": "TOWSER",
+   "read": "TO"
+  },
+  {
+   "file": "synth_00001.png",
+   "text": "Phrynoid Preremit Melters",
+   "read": "Phrynoid Preremit Melters"
+  },
+  {
+   "file": "synth_00001.png",
+   "text": "Bloodworm Pucka Dandiacal",
+   "read": "Bloodworm Pucka Dandiacal"
+  },
+  {
+   "file": "synth_00001.png",
+   "text": "UPLOOM CATTLEYA",
+   "read": "UPL CAPTTRY 8"
+  },
+  {
+   "file": "synth_00002.png",
+   "text": "TARTAR GRIFF",
+   "read": "TARTAR GRIFF"
+  },
+  {
+   "file": "synth_00002.png",
+   "text": "LIGGER",
+   "read": "LIGGER"
+  },
+  {
+   "file": "synth_00002.png",
+   "text": "Phaseless Disentail",
+   "read": "Phaseless Disentail"
+  },
+  {
+   "file": "synth_00002.png",
+   "text": "PERFORATA",
+   "read": "PERFORATA"
+  },
+  {
+   "file": "synth_00003.png",
+   "text": "sarkinite talitol straitly",
+   "read": "sarkinite talitol straitly"
+  },
+  {
+   "file": "synth_00004.png",
+   "text": "plenicorn cello coelozoic",
+   "read": "plenicorn cello coelozoic"
+  },
+  {
+   "file": "synth_00005.png",
+   "text": "UNSTECKED",
+   "read": "UNSTECKED"
+  },
+  {
+   "file": "synth_00006.png",
+   "text": "SHENG PEERSHIP EXTRARED",
+   "read": "SHENG PEERSHIP EXTRARED"
+  },
+  {
+   "file": "synth_00007.png",
+   "text": "DEFLATOR GENESEE",
+   "read": "DEFLATOR GENESEE"
+  },
+  {
+   "file": "synth_00007.png",
+   "text": "Zirian Speckling",
+   "read": "Zirian Speckling"
+  },
+  {
+   "file": "synth_00008.png",
+   "text": "DYSCRASIC",
+   "read": "DYSCRASIC"
+  },
+  {
+   "file": "synth_00009.png",
+   "text": "precept",
+   "read": "precept"
+  },
+  {
+   "file": "synth_00009.png",
+   "text": "steeply escarole sugared",
+   "read": "steeply escarole sugared"
+  },
+  {
+   "file": "synth_00009.png",
+   "text": "Crain Unspot Ambilogy",
+   "read": "Crain Unspot Ambilogy"
+  },
+  {
+   "file": "synth_00010.png",
+   "text": "Prosodal Ryotwar Chiropter",
+   "read": "Prosodal Ryotwar Chiropter"
+  },
+  {
+   "file": "synth_00010.png",
+   "text": "UNSTEELED",
+   "read": "UNSTEELED"
+  },
+  {
+   "file": "synth_00010.png",
+   "text": "Alcove Marker",
+   "read": "Alcove Marker"
+  },
+  {
+   "file": "synth_00011.png",
+   "text": "PIPED",
+   "read": "PIPED"
+  },
+  {
+   "file": "synth_00011.png",
+   "text": "FOREGONE",
+   "read": "FOREGONE"
+  },
+  {
+   "file": "synth_00012.png",
+   "text": "Rissoa Dongon Quirky",
+   "read": "Rissoa Dongon Quirky"
+  },
+  {
+   "file": "synth_00012.png",
+   "text": "EUCAIRITE BESIEGED ASTICHOUS",
+   "read": "EUCAIRITE BESIEGED ASTICHOUS"
+  },
+  {
+   "file": "synth_00013.png",
+   "text": "undamn rype",
+   "read": "undinn ype"
+  },
+  {
+   "file": "synth_00014.png",
+   "text": "caliduct gabbler",
+   "read": "caliduct gabbler"
+  },
+  {
+   "file": "synth_00016.png",
+   "text": "URETHRAE SALICALES",
+   "read": "URETHRAE SALICALES"
+  },
+  {
+   "file": "synth_00017.png",
+   "text": "NOTEDNESS OPPRESS RECESSOR",
+   "read": "NOTEDNESS OPPRESS RECESSOR"
+  },
+  {
+   "file": "synth_00017.png",
+   "text": "FUZZBALL INHUME TENEBROUS",
+   "read": "FUZZBALL INHUME TENEBROUS"
+  },
+  {
+   "file": "synth_00017.png",
+   "text": "biotypic rebuilder unripened",
+   "read": "biotypic rebuilder unripened"
+  },
+  {
+   "file": "synth_00017.png",
+   "text": "REDEMPTOR ORGYIA",
+   "read": "REDEMPTOR ORGYIA"
+  },
+  {
+   "file": "synth_00018.png",
+   "text": "hylozoic enwomb",
+   "read": "hbylozoic enwomb"
+  },
+  {
+   "file": "synth_00018.png",
+   "text": "CUMINOIN THEWNESS",
+   "read": "UMINOIN THEWNESS"
+  },
+  {
+   "file": "synth_00018.png",
+   "text": "Sish",
+   "read": "Sish"
+  },
+  {
+   "file": "synth_00018.png",
+   "text": "cavish",
+   "read": "cavish"
+  },
+  {
+   "file": "synth_00019.png",
+   "text": "Tho Elwood Arminian",
+   "read": "Tho CLiwood Armininn"
+  },
+  {
+   "file": "synth_00020.png",
+   "text": "bandyball",
+   "read": "bandyball"
+  },
+  {
+   "file": "synth_00020.png",
+   "text": "YESHIVA CHEBEL DIETICIAN",
+   "read": "YESHIVA CHEBEL DIETICIAN"
+  },
+  {
+   "file": "synth_00020.png",
+   "text": "CURRAGH CELERITY FOLIATE",
+   "read": "CURRAGH CELERITY FOLIATE"
+  },
+  {
+   "file": "synth_00021.png",
+   "text": "POROTYPE PEZIZALES SAMENESS",
+   "read": "POROTYPE PEZIZALES SAMENESS"
+  },
+  {
+   "file": "synth_00021.png",
+   "text": "KEENER COPATRIOT SPOUSAGE",
+   "read": "KEENER COPATRIOT SPOUSAGE"
+  },
+  {
+   "file": "synth_00022.png",
+   "text": "Sweetsome Quaggle",
+   "read": "Sweetsome Quaggle"
+  },
+  {
+   "file": "synth_00022.png",
+   "text": "TRIFLE",
+   "read": "TRIFLE"
+  },
+  {
+   "file": "synth_00022.png",
+   "text": "UNNEWNESS INTACT",
+   "read": "UNNEWNESS INTACT"
+  },
+  {
+   "file": "synth_00023.png",
+   "text": "OYSTERMAN PHTHALIN TEABERRY",
+   "read": "OYSTERMAN PHTHALIN TEABERRY"
+  },
+  {
+   "file": "synth_00023.png",
+   "text": "MERISTIC MALVASIA",
+   "read": "MERISTIC MALVASIA"
+  },
+  {
+   "file": "synth_00023.png",
+   "text": "MYTHIFY SUBERONE",
+   "read": "MYTHIFY SUBERONE"
+  },
+  {
+   "file": "synth_00024.png",
+   "text": "CRATERLET SUINT ARENOID",
+   "read": "CRATERLET SUINT ARENOID"
+  },
+  {
+   "file": "synth_00024.png",
+   "text": "GLADIOLI ANOUNOU",
+   "read": "GLADIOLI ANOUNOU"
+  },
+  {
+   "file": "synth_00025.png",
+   "text": "OVERPRAY CLIFFWEED",
+   "read": "OVERPRAY CLIFFWEED"
+  },
+  {
+   "file": "synth_00025.png",
+   "text": "ENWOMB",
+   "read": "PovOouD"
+  },
+  {
+   "file": "synth_00026.png",
+   "text": "LAKELIKE",
+   "read": "LAKELIKE"
+  },
+  {
+   "file": "synth_00026.png",
+   "text": "DEFY",
+   "read": "DEFY"
+  },
+  {
+   "file": "synth_00027.png",
+   "text": "INTORT VATICANAL RHYTON",
+   "read": "INTORT VATICANAL RHYTON"
+  },
+  {
+   "file": "synth_00029.png",
+   "text": "ACHYMOUS",
+   "read": "ACHYMOUS"
+  },
+  {
+   "file": "synth_00030.png",
+   "text": "abeyance coyote seaplane",
+   "read": "abeyance coyote seaplane"
+  },
+  {
+   "file": "synth_00032.png",
+   "text": "Acystia Outbuy",
+   "read": "Acystia Outbuy"
+  },
+  {
+   "file": "synth_00032.png",
+   "text": "Corseting Parazoan Unfiber",
+   "read": "Corseting Parazoan Unfiber"
+  },
+  {
+   "file": "synth_00032.png",
+   "text": "UNSHIP FAGER",
+   "read": "UNSHIP FAGER"
+  },
+  {
+   "file": "synth_00033.png",
+   "text": "unicism",
+   "read": "unicism"
+  },
+  {
+   "file": "synth_00033.png",
+   "text": "Subcash",
+   "read": "Subvash"
+  },
+  {
+   "file": "synth_00033.png",
+   "text": "MANTISSA",
+   "read": "ALAN TISSA"
+  },
+  {
+   "file": "synth_00034.png",
+   "text": "INERTNESS PESTE COFATHER",
+   "read": "INERTNESS PESTE COFATHER"
+  },
+  {
+   "file": "synth_00034.png",
+   "text": "WORKWAYS DEVILFISH STUPP",
+   "read": "WORKWAYS DEVILFISH STUPP"
+  },
+  {
+   "file": "synth_00034.png",
+   "text": "demagogue tinned gleamily",
+   "read": "demagogue tinned gleamily"
+  },
+  {
+   "file": "synth_00035.png",
+   "text": "XENIAN ICTERIC",
+   "read": "XENTAN ICTERIC"
+  },
+  {
+   "file": "synth_00035.png",
+   "text": "PLANTDOM WINDING PINGUE",
+   "read": "PLANTDOM WINDING PINGUE"
+  },
+  {
+   "file": "synth_00035.png",
+   "text": "SUBACIDLY PARSONDOM KIDDER",
+   "read": "SUBACIDLY PARSONDOM KIDDER"
+  },
+  {
+   "file": "synth_00036.png",
+   "text": "Hymenean Quinnet",
+   "read": "Hymenean Quinnet"
+  },
+  {
+   "file": "synth_00036.png",
+   "text": "chary obeisant glassful",
+   "read": "chary obeisant glassful"
+  },
+  {
+   "file": "synth_00037.png",
+   "text": "CYATH RACKETEER",
+   "read": "CYATH RACKETEER"
+  },
+  {
+   "file": "synth_00037.png",
+   "text": "UNIPED MEZENTISM AFLICKER",
+   "read": "UNIPED MEZENTISM AFLICKER"
+  },
+  {
+   "file": "synth_00038.png",
+   "text": "polyvinyl lander",
+   "read": "polyvinyl! lander"
+  },
+  {
+   "file": "synth_00039.png",
+   "text": "singh",
+   "read": "singh"
+  },
+  {
+   "file": "synth_00039.png",
+   "text": "SARSENET UNCLOVEN IRRUPT",
+   "read": "SARSENET UNCLOVEN IRRUPT"
+  },
+  {
+   "file": "synth_00039.png",
+   "text": "THIOUREA",
+   "read": "THIOUREA"
+  },
+  {
+   "file": "synth_00040.png",
+   "text": "Encolpion Flesh Ecchymose",
+   "read": "Encolpion Flesh Ecchymose"
+  },
+  {
+   "file": "synth_00041.png",
+   "text": "Cometic",
+   "read": "Cometic"
+  },
+  {
+   "file": "synth_00042.png",
+   "text": "TIKKER TAISCH",
+   "read": "TIKKER TAISCH"
+  },
+  {
+   "file": "synth_00042.png",
+   "text": "CRAMPER CAUTIONRY SPRIEST",
+   "read": "CRAMPER CAUTIONRY SPRIEST"
+  },
+  {
+   "file": "synth_00043.png",
+   "text": "Dihydric Baalize Pickthank",
+   "read": "Dihydric Baalize Pickthank"
+  },
+  {
+   "file": "synth_00044.png",
+   "text": "kelter",
+   "read": "kelter"
+  },
+  {
+   "file": "synth_00044.png",
+   "text": "Lozengy",
+   "read": "Lozengy"
+  },
+  {
+   "file": "synth_00044.png",
+   "text": "fip Echinozoa caecilian",
+   "read": "fip Echinozoa caecilian"
+  },
+  {
+   "file": "synth_00046.png",
+   "text": "GEORGIANA TANPROOF",
+   "read": "GEORGIANA TANPROOF"
+  },
+  {
+   "file": "synth_00046.png",
+   "text": "EDWARDSIA RANGELESS",
+   "read": "BDWWARDSIA RANGELESS"
+  },
+  {
+   "file": "synth_00046.png",
+   "text": "Upcolumn Prosodal Hairwood",
+   "read": "t perdemn Proeded | Larson)"
+  },
+  {
+   "file": "synth_00047.png",
+   "text": "Tiar Pieter",
+   "read": "Tiar Pieter"
+  },
+  {
+   "file": "synth_00047.png",
+   "text": "Gunk Tarandean Belga",
+   "read": "Gunk Tarandean Belga"
+  },
+  {
+   "file": "synth_00048.png",
+   "text": "Tell Chorwat",
+   "read": ""
+  },
+  {
+   "file": "synth_00048.png",
+   "text": "hintedly Cassiope unalertly",
+   "read": ""
+  },
+  {
+   "file": "synth_00050.png",
+   "text": "HOOPLESS WALCHIA",
+   "read": ""
+  },
+  {
+   "file": "synth_00051.png",
+   "text": "Morassic",
+   "read": "Morassic"
+  },
+  {
+   "file": "synth_00052.png",
+   "text": "sweetsome afret",
+   "read": "Sweetsome airet"
+  },
+  {
+   "file": "synth_00053.png",
+   "text": "BEHAVE PIPEFISH",
+   "read": "BEHAVE PIPEFISH"
+  },
+  {
+   "file": "synth_00054.png",
+   "text": "uang stunsle",
+   "read": "uang stunsle"
+  },
+  {
+   "file": "synth_00055.png",
+   "text": "SCORNED",
+   "read": "SCORNED"
+  },
+  {
+   "file": "synth_00056.png",
+   "text": "FLIRTING",
+   "read": "FLIRTING"
+  },
+  {
+   "file": "synth_00057.png",
+   "text": "OOGENESIS",
+   "read": "OOGENESIS"
+  },
+  {
+   "file": "synth_00057.png",
+   "text": "MYOLYSIS MANFULLY HIROTOSHI",
+   "read": "MYOLYSIS MANFULLY HIROTOSHI"
+  },
+  {
+   "file": "synth_00057.png",
+   "text": "PLOWGATE OPENBILL BACKFOLD",
+   "read": "PLOWGATE OPENBILL BACKFOLD"
+  },
+  {
+   "file": "synth_00059.png",
+   "text": "GUNNIES ABU",
+   "read": "GUNNIES ABU"
+  },
+  {
+   "file": "synth_00059.png",
+   "text": "SUBERIN",
+   "read": "SUBERIN"
+  },
+  {
+   "file": "synth_00059.png",
+   "text": "AES MISDREAD SLUDDERY",
+   "read": "AES MISDREAD SLUDDERY"
+  },
+  {
+   "file": "synth_00060.png",
+   "text": "PALAME VICARIOUS",
+   "read": "PALAME VICARIOUS"
+  },
+  {
+   "file": "synth_00061.png",
+   "text": "SMOKEBOX MILLIONS",
+   "read": "SMOKEBOX MILLIONS"
+  },
+  {
+   "file": "synth_00061.png",
+   "text": "MALARIA EARWAX APPOSITE",
+   "read": "Od ait (ireds GCC"
+  },
+  {
+   "file": "synth_00061.png",
+   "text": "bedel viscerous saginate",
+   "read": "bedel visccrous saginate"
+  },
+  {
+   "file": "synth_00062.png",
+   "text": "embryony winnings thereup",
+   "read": "embryony winnings thereup"
+  },
+  {
+   "file": "synth_00062.png",
+   "text": "CROCUS TOADLING OVERHARSH",
+   "read": "CROCUS TOADLING OVERHARSH"
+  },
+  {
+   "file": "synth_00062.png",
+   "text": "LECIDEA DIOSMOSIS REPERMIT",
+   "read": "LECIDEA DIOSMOSIS REPERMIT"
+  },
+  {
+   "file": "synth_00063.png",
+   "text": "Sarna",
+   "read": "Sarna"
+  },
+  {
+   "file": "synth_00063.png",
+   "text": "QUITEMOCA ARMINIAN",
+   "read": "QUITEMOCA ARMINIAN"
+  },
+  {
+   "file": "synth_00064.png",
+   "text": "Steapsin Japyx Tangka",
+   "read": "Steapsin Japyx Tangka"
+  },
+  {
+   "file": "synth_00064.png",
+   "text": "SCENTWOOD",
+   "read": "SCENTWOOD"
+  },
+  {
+   "file": "synth_00064.png",
+   "text": "INFRACTOR FURUNCLE GRYLLOS",
+   "read": "INFRACTOR FURUNCLE GRYLLOS"
+  },
+  {
+   "file": "synth_00065.png",
+   "text": "NOXIOUS BLACKBAND CAMISARD",
+   "read": "NOXIOUS BLACKBAND CAMISARD"
+  },
+  {
+   "file": "synth_00067.png",
+   "text": "ALEXIUS",
+   "read": "ALEXIUS"
+  },
+  {
+   "file": "synth_00067.png",
+   "text": "CLAVATE RATCH MAGYARISM",
+   "read": "CLAVATE RATCH MAGYARISM"
+  },
+  {
+   "file": "synth_00068.png",
+   "text": "BROWNY",
+   "read": "BROWNY"
+  },
+  {
+   "file": "synth_00068.png",
+   "text": "anconad",
+   "read": "anconad:"
+  },
+  {
+   "file": "synth_00068.png",
+   "text": "APACHE COBALTIC LENINITE",
+   "read": "APAGHE-COBALTIC LENINITE"
+  },
+  {
+   "file": "synth_00069.png",
+   "text": "unfringed stingfish anodyne",
+   "read": "unfringed stingfish anodyne"
+  },
+  {
+   "file": "synth_00069.png",
+   "text": "Sanct Brasque Factoress",
+   "read": "Sanct Brasque Factoress"
+  },
+  {
+   "file": "synth_00070.png",
+   "text": "BLINDAGE VISCEROUS HIRCINOUS",
+   "read": "BLINDAGE VISCEROUS HIRCINOUS"
+  },
+  {
+   "file": "synth_00070.png",
+   "text": "pederasty tonograph",
+   "read": "pederasty tonograph"
+  },
+  {
+   "file": "synth_00070.png",
+   "text": "PENTZIA MOSTLINGS",
+   "read": "PENTZIA MOSTLINGS"
+  },
+  {
+   "file": "synth_00070.png",
+   "text": "MELISSA PLAGOSE BONGO",
+   "read": "MELISSA PLAGOSE BONGO"
+  },
+  {
+   "file": "synth_00071.png",
+   "text": "Alexius Lapel Diapente",
+   "read": "Alexius Lapel Diapente"
+  },
+  {
+   "file": "synth_00071.png",
+   "text": "LECTURE",
+   "read": "LECTURE"
+  },
+  {
+   "file": "synth_00071.png",
+   "text": "Ozonide Czaric Infuscate",
+   "read": "Ozonilde Czaric Infuscate"
+  },
+  {
+   "file": "synth_00072.png",
+   "text": "Rantingly Tikker",
+   "read": "Rantingly Tikker"
+  },
+  {
+   "file": "synth_00072.png",
+   "text": "FLUCTUANT PLACKLESS ATREBATES",
+   "read": "FLUCTUANT PLACKLESS ATREBATES"
+  },
+  {
+   "file": "synth_00072.png",
+   "text": "SLOOMY HYPOTHEC TOPKNOT",
+   "read": "SLOOMY HYPOTHEC TOPKNOT"
+  },
+  {
+   "file": "synth_00073.png",
+   "text": "slowly Hibernian abed",
+   "read": "slowly Hibernian abed"
+  },
+  {
+   "file": "synth_00074.png",
+   "text": "BALLI FIRED",
+   "read": "BALLI FIRED"
+  },
+  {
+   "file": "synth_00074.png",
+   "text": "FOREBODE MECONIN BECRIMSON",
+   "read": "FOREBODE MECONIN BECRIMSON"
+  },
+  {
+   "file": "synth_00074.png",
+   "text": "MISLED BABACOOTE",
+   "read": "MISLED BABACOOTE"
+  },
+  {
+   "file": "synth_00075.png",
+   "text": "TATTOOIST DUNSTABLE LORIKEET",
+   "read": "TATTOOIST DUNSTABLE LORIKEET"
+  },
+  {
+   "file": "synth_00075.png",
+   "text": "GUTTURIZE",
+   "read": "GUTTURIZE"
+  },
+  {
+   "file": "synth_00075.png",
+   "text": "JADED BEGGARER SQUANTUM",
+   "read": "JADED BEGGARER SQUANTUM"
+  },
+  {
+   "file": "synth_00076.png",
+   "text": "ATTENSITY TEACUP",
+   "read": "ATTENSITY TEACUP"
+  },
+  {
+   "file": "synth_00078.png",
+   "text": "slacking",
+   "read": "slacking"
+  },
+  {
+   "file": "synth_00078.png",
+   "text": "Pyrrhus",
+   "read": ""
+  },
+  {
+   "file": "synth_00078.png",
+   "text": "MOWIE",
+   "read": "MOWIE"
+  },
+  {
+   "file": "synth_00079.png",
+   "text": "CYRANO EXPIATIST TACHETURE",
+   "read": "CYRANO EXPIATIST TACHETURE"
+  },
+  {
+   "file": "synth_00079.png",
+   "text": "TIMEFULLY",
+   "read": "TIMEFULLY"
+  },
+  {
+   "file": "synth_00080.png",
+   "text": "STEDDLE",
+   "read": "STEDDIEE"
+  },
+  {
+   "file": "synth_00080.png",
+   "text": "SLICKEN SCHIFFLI THUDDING",
+   "read": "SLICKEN SCHIFFLI THUDDING"
+  },
+  {
+   "file": "synth_00080.png",
+   "text": "DIVIDER CASTIGATE CICHLIDAE",
+   "read": "DIVIDER CASTIGATE CICHLIDAE"
+  },
+  {
+   "file": "synth_00080.png",
+   "text": "Savable",
+   "read": "Savable"
+  },
+  {
+   "file": "synth_00081.png",
+   "text": "Pacht bracelet",
+   "read": ""
+  },
+  {
+   "file": "synth_00081.png",
+   "text": "GASTRIC",
+   "read": "GASTAUC"
+  },
+  {
+   "file": "synth_00082.png",
+   "text": "PREREMIT BODINGLY CONATION",
+   "read": "PREREMIT BODINGLY CONATION"
+  },
+  {
+   "file": "synth_00082.png",
+   "text": "Unswung",
+   "read": "Unswung"
+  },
+  {
+   "file": "synth_00082.png",
+   "text": "Unrigging Octaval",
+   "read": "Unngging Octaval"
+  },
+  {
+   "file": "synth_00083.png",
+   "text": "Puffery Muermo",
+   "read": ""
+  },
+  {
+   "file": "synth_00084.png",
+   "text": "PHIMOSED",
+   "read": "PHIMOSED"
+  },
+  {
+   "file": "synth_00085.png",
+   "text": "JAPANIZE",
+   "read": "JAPANIZE"
+  },
+  {
+   "file": "synth_00086.png",
+   "text": "Bespeak Intaglio Uniteable",
+   "read": "Bespeak Intaglio UniteabjJ\u00e9"
+  },
+  {
+   "file": "synth_00086.png",
+   "text": "AVIATION YAKAMIK",
+   "read": "AVIATION YAKAMIK"
+  },
+  {
+   "file": "synth_00086.png",
+   "text": "OVERPLANT RHEMIST",
+   "read": "OVERPLANT RHEMEST"
+  },
+  {
+   "file": "synth_00088.png",
+   "text": "SQUALL HEREUPON",
+   "read": "SQUALL HEREUPON"
+  },
+  {
+   "file": "synth_00088.png",
+   "text": "SPILEHOLE TOUSLY",
+   "read": "SPILEHOLE TOUSLY"
+  },
+  {
+   "file": "synth_00088.png",
+   "text": "CASTICE WAGGISHLY APOMIXIS",
+   "read": "CASTICE WAGGISHLY APOMIZIS"
+  },
+  {
+   "file": "synth_00090.png",
+   "text": "SUBGALEA BRUSHBALL BUTTERY",
+   "read": "SUBGALEA BRUSHBALL BUTTERY"
+  },
+  {
+   "file": "synth_00090.png",
+   "text": "QUIVERY PREDOOM ORLEAN",
+   "read": "QUIVERY PREDOOM ORLEAN"
+  },
+  {
+   "file": "synth_00090.png",
+   "text": "GLYCEROSE",
+   "read": "GLYCEROSE"
+  },
+  {
+   "file": "synth_00091.png",
+   "text": "ABJECT AGROLOGIC",
+   "read": "ABJECT AGROLOGIC"
+  },
+  {
+   "file": "synth_00091.png",
+   "text": "DIRECTIVE CANAJONG",
+   "read": "DIRECTIVE CANAJONG"
+  },
+  {
+   "file": "synth_00092.png",
+   "text": "BRIDOON",
+   "read": "BRIDOON"
+  },
+  {
+   "file": "synth_00094.png",
+   "text": "Seps Surrey",
+   "read": "Seps Surrey"
+  },
+  {
+   "file": "synth_00095.png",
+   "text": "Hemiform Jocundly Enclave",
+   "read": "Hemiform Jocundly Enclave"
+  },
+  {
+   "file": "synth_00096.png",
+   "text": "MOOLS",
+   "read": "MOOLS"
+  },
+  {
+   "file": "synth_00096.png",
+   "text": "JUHA",
+   "read": "JUHA"
+  },
+  {
+   "file": "synth_00096.png",
+   "text": "UNDERSHUT IRWIN",
+   "read": "UNDERSHUT IRWIN"
+  },
+  {
+   "file": "synth_00096.png",
+   "text": "muscid bondager alismad",
+   "read": "muscid bon dager alismad"
+  },
+  {
+   "file": "synth_00097.png",
+   "text": "COMTISM TIREWOMAN CASTELLAR",
+   "read": "COMTISM TIREWOMAN CASJELLAR"
+  },
+  {
+   "file": "synth_00098.png",
+   "text": "HUGENESS DYESTER EXTORTION",
+   "read": "HUGENESS DYESTER EXTORTION"
+  },
+  {
+   "file": "synth_00099.png",
+   "text": "popeye paramere",
+   "read": "popeye paramere"
+  },
+  {
+   "file": "synth_00099.png",
+   "text": "OFFICIANT PLUMULE ACCEPTION",
+   "read": "OFFICIANT PLUMULE ACCEPTION"
+  },
+  {
+   "file": "synth_00099.png",
+   "text": "SILLOCK EPOPEE",
+   "read": "SILLOCIC EPOPEE"
+  }
+ ],
+ "per_image": {
+  "synth_00000.png": {
+   "lpips": 0.4244687259197235
+  },
+  "synth_00001.png": {
+   "lpips": 0.15826566517353058
+  },
+  "synth_00002.png": {
+   "lpips": 0.46729421615600586
+  },
+  "synth_00003.png": {
+   "lpips": 0.49862584471702576
+  },
+  "synth_00004.png": {
+   "lpips": 0.28682124614715576
+  },
+  "synth_00005.png": {
+   "lpips": 0.43866923451423645
+  },
+  "synth_00006.png": {
+   "lpips": 0.13660556077957153
+  },
+  "synth_00007.png": {
+   "lpips": 0.34511956572532654
+  },
+  "synth_00008.png": {
+   "lpips": 0.2943319082260132
+  },
+  "synth_00009.png": {
+   "lpips": 0.21611131727695465
+  },
+  "synth_00010.png": {
+   "lpips": 0.4503808915615082
+  },
+  "synth_00011.png": {
+   "lpips": 0.5172169804573059
+  },
+  "synth_00012.png": {
+   "lpips": 0.15851572155952454
+  },
+  "synth_00013.png": {
+   "lpips": 0.21014264225959778
+  },
+  "synth_00014.png": {
+   "lpips": 0.23957020044326782
+  },
+  "synth_00015.png": {
+   "lpips": 0.32426565885543823
+  },
+  "synth_00016.png": {
+   "lpips": 0.30978646874427795
+  },
+  "synth_00017.png": {
+   "lpips": 0.3317864239215851
+  },
+  "synth_00018.png": {
+   "lpips": 0.41115042567253113
+  },
+  "synth_00019.png": {
+   "lpips": 0.04900363087654114
+  },
+  "synth_00020.png": {
+   "lpips": 0.30730170011520386
+  },
+  "synth_00021.png": {
+   "lpips": 0.20160333812236786
+  },
+  "synth_00022.png": {
+   "lpips": 0.4536987543106079
+  },
+  "synth_00023.png": {
+   "lpips": 0.40858206152915955
+  },
+  "synth_00024.png": {
+   "lpips": 0.5028861165046692
+  },
+  "synth_00025.png": {
+   "lpips": 0.1944323182106018
+  },
+  "synth_00026.png": {
+   "lpips": 0.13074593245983124
+  },
+  "synth_00027.png": {
+   "lpips": 0.0749025046825409
+  },
+  "synth_00028.png": {
+   "lpips": 0.06105063110589981
+  },
+  "synth_00029.png": {
+   "lpips": 0.16402246057987213
+  },
+  "synth_00030.png": {
+   "lpips": 0.16813693940639496
+  },
+  "synth_00031.png": {
+   "lpips": 0.038925543427467346
+  },
+  "synth_00032.png": {
+   "lpips": 0.2535233795642853
+  },
+  "synth_00033.png": {
+   "lpips": 0.24996435642242432
+  },
+  "synth_00034.png": {
+   "lpips": 0.08440785109996796
+  },
+  "synth_00035.png": {
+   "lpips": 0.34959620237350464
+  },
+  "synth_00036.png": {
+   "lpips": 0.14020928740501404
+  },
+  "synth_00037.png": {
+   "lpips": 0.15062901377677917
+  },
+  "synth_00038.png": {
+   "lpips": 0.34840816259384155
+  },
+  "synth_00039.png": {
+   "lpips": 0.3167929947376251
+  },
+  "synth_00040.png": {
+   "lpips": 0.26049986481666565
+  },
+  "synth_00041.png": {
+   "lpips": 0.14825579524040222
+  },
+  "synth_00042.png": {
+   "lpips": 0.2497662454843521
+  },
+  "synth_00043.png": {
+   "lpips": 0.07717867195606232
+  },
+  "synth_00044.png": {
+   "lpips": 0.22045579552650452
+  },
+  "synth_00045.png": {
+   "lpips": 0.2879652976989746
+  },
+  "synth_00046.png": {
+   "lpips": 0.13579311966896057
+  },
+  "synth_00047.png": {
+   "lpips": 0.11173786967992783
+  },
+  "synth_00048.png": {
+   "lpips": 0.14525632560253143
+  },
+  "synth_00049.png": {
+   "lpips": 0.6167417168617249
+  },
+  "synth_00050.png": {
+   "lpips": 0.1688201129436493
+  },
+  "synth_00051.png": {
+   "lpips": 0.31076785922050476
+  },
+  "synth_00052.png": {
+   "lpips": 0.197599396109581
+  },
+  "synth_00053.png": {
+   "lpips": 0.16771188378334045
+  },
+  "synth_00054.png": {
+   "lpips": 0.16115008294582367
+  },
+  "synth_00055.png": {
+   "lpips": 0.3081088662147522
+  },
+  "synth_00056.png": {
+   "lpips": 0.11251132190227509
+  },
+  "synth_00057.png": {
+   "lpips": 0.09991142898797989
+  },
+  "synth_00058.png": {
+   "lpips": 0.12536703050136566
+  },
+  "synth_00059.png": {
+   "lpips": 0.08440589904785156
+  },
+  "synth_00060.png": {
+   "lpips": 0.4750339984893799
+  },
+  "synth_00061.png": {
+   "lpips": 0.1939135044813156
+  },
+  "synth_00062.png": {
+   "lpips": 0.4145009219646454
+  },
+  "synth_00063.png": {
+   "lpips": 0.11192488670349121
+  },
+  "synth_00064.png": {
+   "lpips": 0.10650312900543213
+  },
+  "synth_00065.png": {
+   "lpips": 0.3528416156768799
+  },
+  "synth_00066.png": {
+   "lpips": 0.37864628434181213
+  },
+  "synth_00067.png": {
+   "lpips": 0.04938296973705292
+  },
+  "synth_00068.png": {
+   "lpips": 0.16804933547973633
+  },
+  "synth_00069.png": {
+   "lpips": 0.16741430759429932
+  },
+  "synth_00070.png": {
+   "lpips": 0.25960078835487366
+  },
+  "synth_00071.png": {
+   "lpips": 0.1270807981491089
+  },
+  "synth_00072.png": {
+   "lpips": 0.05486321076750755
+  },
+  "synth_00073.png": {
+   "lpips": 0.12049899250268936
+  },
+  "synth_00074.png": {
+   "lpips": 0.06490186601877213
+  },
+  "synth_00075.png": {
+   "lpips": 0.18664568662643433
+  },
+  "synth_00076.png": {
+   "lpips": 0.11430788040161133
+  },
+  "synth_00077.png": {
+   "lpips": 0.41887393593788147
+  },
+  "synth_00078.png": {
+   "lpips": 0.5059790015220642
+  },
+  "synth_00079.png": {
+   "lpips": 0.22158648073673248
+  },
+  "synth_00080.png": {
+   "lpips": 0.22209879755973816
+  },
+  "synth_00081.png": {
+   "lpips": 0.15424597263336182
+  },
+  "synth_00082.png": {
+   "lpips": 0.5184141397476196
+  },
+  "synth_00083.png": {
+   "lpips": 0.31427061557769775
+  },
+  "synth_00084.png": {
+   "lpips": 0.17607338726520538
+  },
+  "synth_00085.png": {
+   "lpips": 0.1874912679195404
+  },
+  "synth_00086.png": {
+   "lpips": 0.12655560672283173
+  },
+  "synth_00087.png": {
+   "lpips": 0.34905940294265747
+  },
+  "synth_00088.png": {
+   "lpips": 0.2132067084312439
+  },
+  "synth_00089.png": {
+   "lpips": 0.1865205615758896
+  },
+  "synth_00090.png": {
+   "lpips": 0.13365058600902557
+  },
+  "synth_00091.png": {
+   "lpips": 0.3233327269554138
+  },
+  "synth_00092.png": {
+   "lpips": 0.3375452756881714
+  },
+  "synth_00093.png": {
+   "lpips": 0.4348776042461395
+  },
+  "synth_00094.png": {
+   "lpips": 0.12241862714290619
+  },
+  "synth_00095.png": {
+   "lpips": 0.5630996823310852
+  },
+  "synth_00096.png": {
+   "lpips": 0.19689835608005524
+  },
+  "synth_00097.png": {
+   "lpips": 0.20238564908504486
+  },
+  "synth_00098.png": {
+   "lpips": 0.1888677030801773
+  },
+  "synth_00099.png": {
+   "lpips": 0.20376823842525482
+  }
+ }
+}

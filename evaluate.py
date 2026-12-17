@@ -105,7 +105,8 @@ def score(d, name):
         res |= {"cer": float(np.mean(errs)), "boxes": len(errs), "exact": float(np.mean([e == 0 for e in errs]))}
         res["ocr"] = [{"file": f, "text": t, "read": h} for (f, t, _), h in zip(ocr_jobs, hyps)]
     res["per_image"] = per
-    out = Path("results") / d.name / (Path(name).stem + ".json")
+    tag = Path(name).stem if Path(name).parent.name in ("", "release") else f"{Path(name).parent.name}_{Path(name).stem}"
+    out = Path("results") / d.name / (tag + ".json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k not in ("per_image", "ocr")}))

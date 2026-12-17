@@ -5,7 +5,8 @@ The code is under the MIT License (see LICENSE), except as listed below.
 
 Real-ESRGAN (https://github.com/xinntao/Real-ESRGAN), BSD 3-Clause License
   arch.py is SRVGGNetCompact from Real-ESRGAN. The model starts from the first 12 convolutions of the
-  realesr-general-x4v3 weights, so the released weights are distributed under BSD-3-Clause:
+  realesr-general-x4v3 weights and was trained to copy that model's output (distillation), so the
+  released weights are distributed under BSD-3-Clause:
 
   BSD 3-Clause License
 

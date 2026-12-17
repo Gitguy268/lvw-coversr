@@ -1,0 +1,7 @@
+{
+ "what": "300x300 -> 1200x1200, onnxruntime-web 1.31.1 WebGPU, Playwright Chromium 160 headless, MacBook Air M4, 2026-12-17; 13 runs, median of the 12 warm runs including readback",
+ "lvw-coversr-x4-fp16.onnx": {"median_ms": [83.0, 83.2, 83.3], "first_ms": [116.6, 119.6, 113.6]},
+ "lvw-coversr-x4-fp32.onnx": {"median_ms": [112.7, 112.1]},
+ "lvw-coversr-x4-int8.onnx": {"median_ms": [523.2, 498.4], "note": "the QDQ int8 graph does not run on the WebGPU provider and falls back to WebAssembly"},
+ "realesr-general-x4v3 fp16 (64x32, probe 2026-12-16)": {"median_ms": 167}
+}

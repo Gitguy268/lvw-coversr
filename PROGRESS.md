@@ -38,3 +38,35 @@ Gate for the student: eval_cc LPIPS ≤ 0.238 (base + 0.01) and ≤ 0.416 (bicub
 < 6.27%; < 100 ms in Chromium WebGPU.
 - lvw-decrackle's main run (40k steps, started ~23:00) has the GPU; training waits for it, by the user's
   instruction.
+
+## 2026-12-17 training
+
+- lvw-decrackle finished at 06:52 (its run stopped at step 14,000 and its PROGRESS has the final gate table), so training started.
+- v1: 64×12 from the truncated base, L1 + VGG16 relu3_3 (weight 1), batch 16 at 192 px, Adam 2e-4 OneCycle, EMA 0.999, 20,000 steps planned. 0.28 s a step on MPS.
+  The truncated base before training scores 1.073 LPIPS on dev_cc (useless without training).
+  Step 5,000: dev_cc LPIPS 0.343 (base 0.203, bicubic 0.502). The base gets its texture from GAN training; L1 + VGG pulls toward a smooth average.
+- train.py gained --distill (L1 to realesr-general-x4v3's output on the same degraded input), --l1 and --init, as the fallback if v1 stalls.
+- v1 step 10,000: dev_cc LPIPS 0.268; worse than the base on 30 of 32 dev pictures. Stopped at 07:42 (the run.sh line now has --stop 10000 so a re-run matches).
+- v2 (07:43): from v1 ema_10000, L1 to the base's output (weight 1) + L1 to HR 0.2 + VGG 0.1, lr 1e-4, 15,000 steps, 0.33 s a step.
+- v2 final (step 15,000, 82 min, peak RSS 2.56 GB): dev_cc LPIPS 0.227, flat from 0.231 at 5k and 0.227 at 10k.
+- WebGPU bench on an idle machine (fp16, 300→1200, warm median): 64×12 74 ms, 64×14 84 ms, 64×16 96 ms. 64×16 leaves too little margin.
+- dev_text: 60 more synthetic covers (held-out fonts and words, seed 777), 117 of 145 boxes readable on the original.
+  base CER 6.31% LPIPS 0.204; bicubic 6.93%; v2 7.27% LPIPS 0.226. Copying the base caps text at the base, so v3 weighs the HR picture more.
+- v3 (09:20): v2 grown to 64×14 with two identity conv + PReLU(1) layers (scripts/grow.py; dev_cc 0.2268 before training, same as v2),
+  distill 1 + HR L1 0.5 + VGG 0.1, lr 1e-4, 15,000 steps. One v3 run only; then the better of v2 and v3 on dev goes to the frozen sets once.
+- v3 dev: step 5k LPIPS 0.2255 CER 6.54%; 10k 0.2246 / 8.61%; 15k 0.2245 / 7.76% (117 boxes, noisy; exact-read rate 82 to 84%, base 82%).
+  v3 15k: 84 min, peak RSS 2.15 GB. Chosen (best dev LPIPS; v2 had 7.27% CER but 0.227 LPIPS).
+
+## 2026-12-17 frozen eval (once, v3 ema_15000) and release
+
+| | eval_cc LPIPS | eval_text LPIPS | CER | exact | WebGPU 300→1200 |
+|---|---|---|---|---|---|
+| bicubic | 0.516 | 0.480 | 9.24% | | |
+| base realesr-general-x4v3 | 0.228 | 0.184 | 6.27% | 79.6% | 167 ms |
+| v3 PyTorch | 0.249 | 0.200 | 5.22% | 83.9% | |
+| fp16 ONNX | 0.249 | 0.200 | 5.93% | 82.8% | 83.0 / 83.2 / 83.3 ms (first call 114 to 120) |
+| int8 ONNX | 0.255 | 0.245 | 6.84% | 81.2% | 498 / 523 ms |
+| fp32 ONNX | | | | | 112 ms |
+
+Gate: LPIPS vs bicubic pass; LPIPS vs base + 0.01 (0.238) FAIL by 0.011; CER pass (PyTorch and fp16); speed pass.
+Export parity on a dev cover: fp32 120 dB, fp16 82 dB, int8 40 dB. Contact sheet: artifacts/contact-sheet.jpg (local only, CC BY pictures).

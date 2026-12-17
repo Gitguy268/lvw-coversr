@@ -138,12 +138,12 @@ def cover(rng, size, fonts, vocab, S=2):
     return im, boxes
 
 
-def main(mode, n, out):
+def main(mode, n, out, seed=None):
     held = mode == "eval"
     fonts, vocab = split(latin_fonts(), held), words(held)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(1234 if held else 99)
+    rng = np.random.default_rng(int(seed) if seed else 1234 if held else 99)
     meta = {}
     for i in range(int(n)):
         im, boxes = cover(rng, 1200 if held else 1024, fonts, vocab)
