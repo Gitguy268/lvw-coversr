@@ -2,6 +2,8 @@
 # Upload the model card + release files to HF, then push the code to GitHub.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# env.sh moves HF_HOME into the project; the login token stays in the usual place
+export HF_TOKEN_PATH="${HF_TOKEN_PATH:-$HOME/.cache/huggingface/token}"
 python scripts/check_release.py release
 stage=hf/model
 mkdir -p "$stage"
