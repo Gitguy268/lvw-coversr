@@ -1,0 +1,23 @@
+name: Bad upscale
+description: Ringing, smeared text, a colour shift, blocks left in, or a file that does not load
+labels: [bug]
+body:
+  - type: dropdown
+    id: file
+    attributes:
+      label: File
+      options: [fp16 ONNX, fp32 ONNX, int8 ONNX, safetensors]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The kind of picture, its size, and what went wrong. Only attach pictures you made or that are CC0 or CC BY, with their source.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where you ran it
+      description: Browser and GPU (WebGPU or WebAssembly), or Python and onnxruntime version.

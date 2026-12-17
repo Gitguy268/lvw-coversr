@@ -20,7 +20,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install
-        run: pip install -q -r requirements.txt huggingface_hub
+        run: pip install -q -r requirements.txt
 
       - name: Scripts compile
         run: python -m py_compile *.py scripts/*.py

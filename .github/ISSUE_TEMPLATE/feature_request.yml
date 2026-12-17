@@ -1,0 +1,10 @@
+name: Idea
+description: A kind of art the model should handle better, another format, or an app that should use it
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What and why
+    validations:
+      required: true

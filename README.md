@@ -125,6 +125,10 @@ No pictures are in this repository or in the model files. The manifests list eve
 | Other GPUs than the M4 | none available |
 | Photos | the model is tuned for flat graphic art and is likely worse than realesr-general-x4v3 on photos |
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: [SECURITY.md](SECURITY.md).
+
 ## Licence
 
 The code is MIT ([LICENSE](https://github.com/Gitguy268/lvw-coversr/blob/main/LICENSE)). The model weights start from and were distilled from Real-ESRGAN's realesr-general-x4v3, so they are under BSD-3-Clause, Copyright (c) 2021 Xintao Wang ([LICENSE](https://huggingface.co/Lucasgitguy-co/LvW-CoverSR/blob/main/LICENSE) on Hugging Face, and in [NOTICE](NOTICE)). The training pictures keep their own CC0 and CC BY licences and are not distributed.
